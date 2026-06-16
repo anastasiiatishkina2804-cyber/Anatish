@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anastasiia — UX Designer | From Space to Screen</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap)" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FAFAF8;
+            --text: #1A1A1A;
+            --text-secondary: #6B6B6B;
+            --accent: #2D5A3D;
+            --accent-light: #E8F0EB;
+            --card-bg: #FFFFFF;
+            --border: #E5E5E3;
+            --warm: #F5F0EB;
+            --tag-bg: #F0EDE8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ─── NAV ─── */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 250, 248, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            padding: 0 2rem;
+        }
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+        .nav-name {
+            font-weight: 600;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+        }
+        .nav-links { display: flex; gap: 2rem; list-style: none; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        /* ─── HERO ─── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 6rem 2rem 4rem;
+        }
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        .hero-tagline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.5rem;
+        }
+        .hero-tagline em {
+            font-style: italic;
+            color: var(--accent);
+        }
+        .hero-sub {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            max-width: 480px;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        .hero-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--accent);
+            color: #fff;
+            padding: 0.85rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .hero-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(45, 90, 61, 0.25);
+        }
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .hero-graphic {
+            width: 100%;
+            max-width: 420px;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--accent-light) 0%, var(--warm) 100%);
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-graphic::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 20px,
+                rgba(45, 90, 61, 0.03) 20px,
+                rgba(45, 90, 61, 0.03) 21px
+            );
+        }
+        .hero-graphic-text {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            font-weight: 600;
+            z-index: 1;
+        }
+        .flow-arrow {
+            font-size: 2rem;
+            color: var(--accent);
+            z-index: 1;
+            opacity: 0.5;
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            padding: 6rem 2rem;
+        }
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        /* ─── PROJECT CARDS ─── */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+        }
+        .project-card.featured {
+            grid-column: span 2;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .project-thumb {
+            aspect-ratio: 4/3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 2rem;
+            position: relative;
+        }
+        .featured .project-thumb {
+            aspect-ratio: auto;
+            min-height: 320px;
+        }
+        .thumb-milan { background: linear-gradient(135deg, #E3EFE8 0%, #D4E4DA 100%); }
+        .thumb-wave { background: linear-gradient(135deg, #E8EDF5 0%, #D4DCE8 100%); }
+        .thumb-prada { background: linear-gradient(135deg, #F0EBE3 0%, #E5DDD2 100%); }
+        .thumb-symbio { background: linear-gradient(135deg, #EBE3F0 0%, #DDD2E5 100%); }
+
+        .thumb-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .thumb-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .project-info { padding: 2rem; }
+        .project-type {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .project-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.01em;
+        }
+        .project-desc {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1.25rem;
+            line-height: 1.6;
+        }
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .tag {
+            background: var(--tag-bg);
+            padding: 0.3rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        /* ─── UX PROJECTS PLACEHOLDER ─── */
+        .ux-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+        .ux-card {
+            background: var(--card-bg);
+            border: 2px dashed var(--border);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .ux-card:hover { border-color: var(--accent); }
+        .ux-icon {
+            width: 56px;
+            height: 56px;
+            background: var(--accent-light);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.25rem;
+            font-size: 1.4rem;
+        }
+        .ux-card h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .ux-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .ux-status {
+            display: inline-block;
+            margin-top: 1rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent);
+            font-weight: 600;
+            background: var(--accent-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+        }
+
+        /* ─── SKILLS BRIDGE ─── */
+        .bridge-bg { background: var(--warm); }
+        .bridge-grid {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        .bridge-col h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .bridge-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.88rem;
+        }
+        .bridge-item .label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+        .bridge-item .detail {
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+        }
+        .bridge-arrows {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2.5rem;
+            padding-top: 3rem;
+            color: var(--accent);
+            font-size: 1.2rem;
+        }
+
+        /* ─── TOOLS ─── */
+        .tools-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .tool-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .tool-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+        .dot-green { background: var(--accent); }
+        .dot-blue { background: #4A7EC7; }
+        .dot-purple { background: #7C5BBF; }
+        .dot-orange { background: #C77A4A; }
+
+        /* ─── ABOUT ─── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+        .about-text p:first-of-type {
+            color: var(--text);
+            font-size: 1.15rem;
+        }
+        .about-details { list-style: none; }
+        .about-details li {
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+        }
+        .about-details .detail-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-secondary);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* ─── CONTACT ─── */
+        .contact-section {
+            background: var(--text);
+            color: #fff;
+        }
+        .contact-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-inner .section-label { color: rgba(255,255,255,0.5); }
+        .contact-inner .section-title { color: #fff; }
+        .contact-inner .section-desc {
+            color: rgba(255,255,255,0.7);
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.85rem 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .contact-link:hover {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--text);
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding: 2rem;
+            text-align: center;
+            color: rgba(255,255,255,0.4);
+            font-size: 0.8rem;
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .hero-inner { grid-template-columns: 1fr; gap: 2rem; }
+            .hero-visual { order: -1; }
+            .hero-graphic { max-width: 280px; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .project-card.featured {
+                grid-column: span 1;
+                grid-template-columns: 1fr;
+            }
+            .ux-grid { grid-template-columns: 1fr; }
+            .bridge-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .bridge-arrows {
+                flex-direction: row;
+                padding-top: 0;
+                justify-content: center;
+            }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .nav-links { gap: 1rem; }
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 0 1rem; }
+            section { padding: 4rem 1rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav>
+    <div class="nav-inner">
+        <div class="nav-name">Anastasiia</div>
+        <ul class="nav-links">
+            <li><a href="#space-to-screen">Architecture → UX</a></li>
+            <li><a href="#ux-projects">UX Projects</a></li>
+            <li><a href="#skills-bridge">Skills</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-content">
+            <h1 class="hero-tagline">
+                From <em>Space</em><br>to Screen
+            </h1>
+            <p class="hero-sub">
+                Architect turned UX designer. I spent years designing how people move through buildings — now I design how they move through products.
+            </p>
+            <a href="#space-to-screen" class="hero-cta">
+                See the work ↓
+            </a>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-graphic">
+                <span class="hero-graphic-text">Floor Plan</span>
+                <span class="flow-arrow">↕</span>
+                <span class="hero-graphic-text">User Flow</span>
+                <span class="flow-arrow">↕</span>
+                <span class="hero-graphic-text">Interface</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ FROM SPACE TO SCREEN ═══════════ -->
+<section id="space-to-screen">
+    <div class="section-inner">
+        <span class="section-label">01 — From Space to Screen</span>
+        <h2 class="section-title">Architecture is UX at building scale</h2>
+        <p class="section-desc">
+            Every architectural project is a design problem: research the users, map the system, prototype the experience, test the flow. Here's how my spatial design work translates directly to digital product design.
+        </p>
+
+        <div class="projects-grid">
+
+            <!-- MILAN — FEATURED -->
+            <div class="project-card featured">
+                <div class="project-thumb thumb-milan">
+                    <div class="thumb-icon" style="background: rgba(45,90,61,0.1); color: var(--accent);">🗺️</div>
+                    <span class="thumb-label">Territory Analysis · Milan</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-type">Information Architecture + Systems Mapping</span>
+                    <h3 class="project-name">Milan Territory Analysis</h3>
+                    <p class="project-desc">
+                        Analyzed a complex urban system to identify user pain points — poor connectivity, fragmented social infrastructure, unclear wayfinding. Restructured the information hierarchy and flow architecture of an entire district. This is IA — at city scale.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">User Research</span>
+                        <span class="tag">Information Architecture</span>
+                        <span class="tag">Systems Mapping</span>
+                        <span class="tag">Pain Point Analysis</span>
+                        <span class="tag">Flow Hierarchy</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WAVE HOUSE -->
+            <div class="project-card">
+                <div class="project-thumb thumb-wave">
+                    <div class="thumb-icon" style="background: rgba(74,126,199,0.1); color: #4A7EC7;">🌊</div>
+                    <span class="thumb-label">Wave House</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-type">User Journey Design</span>
+                    <h3 class="project-name">Wave House</h3>
+                    <p class="project-desc">
+                        Designed pedestrian flow density, commerce activation at ground level, and boulevard continuation — a literal user journey executed in three dimensions.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">User Flows</span>
+                        <span class="tag">Journey Mapping</span>
+                        <span class="tag">Spatial UX</span>
+                        <span class="tag">Wayfinding</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRADA -->
+            <div class="project-card">
+                <div class="project-thumb thumb-prada">
+                    <div class="thumb-icon" style="background: rgba(199,122,74,0.1); color: #C77A4A;">🏛️</div>
+                    <span class="thumb-label">Prada Museum</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-type">Experience Design</span>
+                    <h3 class="project-name">Prada Museum</h3>
+                    <p class="project-desc">
+                        Engineered a forced interaction: every market visitor passes through the museum. A deliberate experience architecture that shapes user behavior through spatial choreography.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Experience Design</span>
+                        <span class="tag">Behavioral Design</span>
+                        <span class="tag">Interaction Engineering</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SYMBIO -->
+            <div class="project-card featured">
+                <div class="project-thumb thumb-symbio">
+                    <div class="thumb-icon" style="background: rgba(124,91,191,0.1); color: #7C5BBF;">⬡</div>
+                    <span class="thumb-label">Symbio Tower</span>
+                </div>
+                <div class="project-info">
+                    <span class="project-type">Parametric Systems + Design Thinking</span>
+                    <h3 class="project-name">Symbio Tower</h3>
+                    <p class="project-desc">
+                        Built with Rhino 3D and Grasshopper — complex data-driven parametric design. Demonstrates the kind of systematic, algorithmic thinking that translates directly to design systems, component logic, and responsive layouts.
+                    </p>
+                    <div class="project-tags">
+                        <span class="tag">Parametric Design</span>
+                        <span class="tag">Data-Driven Systems</span>
+                        <span class="tag">Design Thinking</span>
+                        <span class="tag">Rhino + Grasshopper</span>
+                        <span class="tag">Technical Fluency</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ UX PROJECTS ═══════════ -->
+<section id="ux-projects" style="background: var(--warm);">
+    <div class="section-inner">
+        <span class="section-label">02 — UX Projects</span>
+        <h2 class="section-title">Digital-native work</h2>
+        <p class="section-desc">
+            Case studies from the Google UX Design Certificate — end-to-end process from research through high-fidelity prototyping.
+        </p>
+
+        <div class="ux-grid">
+            <div class="ux-card">
+                <div class="ux-icon">📱</div>
+                <h3>Mobile App Design</h3>
+                <p>End-to-end mobile experience — user research, personas, wireframes, prototype, usability testing.</p>
+                <span class="ux-status">Case study coming soon</span>
+            </div>
+            <div class="ux-card">
+                <div class="ux-icon">🖥️</div>
+                <h3>Responsive Web Design</h3>
+                <p>Cross-device experience design — responsive layouts, interaction patterns, accessibility considerations.</p>
+                <span class="ux-status">Case study coming soon</span>
+            </div>
+            <div class="ux-card">
+                <div class="ux-icon">🔄</div>
+                <h3>Cross-Platform Experience</h3>
+                <p>Designing cohesive experiences across mobile, tablet, and desktop with consistent design language.</p>
+                <span class="ux-status">Case study coming soon</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ SKILLS BRIDGE ═══════════ -->
+<section id="skills-bridge" class="bridge-bg">
+    <div class="section-inner">
+        <span class="section-label">03 — Skills Bridge</span>
+        <h2 class="section-title">Same thinking, new medium</h2>
+        <p class="section-desc">
+            Architecture and UX design share the same core discipline. Here's the direct translation.
+        </p>
+
+        <div class="bridge-grid">
+            <div class="bridge-col">
+                <h3>🏗️ Architecture</h3>
+                <div class="bridge-item">
+                    <span class="label">Site Analysis</span>
+                    <span class="detail">Studying context, constraints, and user needs before designing</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Floor Plans</span>
+                    <span class="detail">Organizing space for optimal flow and function</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Physical Models</span>
+                    <span class="detail">Rapid 3D prototyping to test spatial ideas</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Client Presentations</span>
+                    <span class="detail">Defending design decisions to stakeholders</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Building Codes</span>
+                    <span class="detail">Designing within technical and regulatory constraints</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Parametric Design</span>
+                    <span class="detail">Algorithmic, rule-based generative systems</span>
+                </div>
+            </div>
+
+            <div class="bridge-arrows">
+                <span>→</span>
+                <span>→</span>
+                <span>→</span>
+                <span>→</span>
+                <span>→</span>
+                <span>→</span>
+            </div>
+
+            <div class="bridge-col">
+                <h3>🖥️ UX Design</h3>
+                <div class="bridge-item">
+                    <span class="label">User Research</span>
+                    <span class="detail">Understanding context, constraints, and user needs before designing</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Information Architecture</span>
+                    <span class="detail">Organizing content for optimal navigation and task completion</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Prototyping</span>
+                    <span class="detail">Rapid interactive mockups to test interface ideas</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Stakeholder Communication</span>
+                    <span class="detail">Defending design decisions with data and rationale</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Accessibility Standards</span>
+                    <span class="detail">Designing within WCAG and platform guidelines</span>
+                </div>
+                <div class="bridge-item">
+                    <span class="label">Design Systems</span>
+                    <span class="detail">Component-based, rule-driven scalable design</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOOLS -->
+        <div style="margin-top: 4rem;">
+            <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem;">Tools</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1.25rem;">Spanning both disciplines</p>
+            <div class="tools-row">
+                <div class="tool-badge"><span class="tool-dot dot-green"></span>Figma</div>
+                <div class="tool-badge"><span class="tool-dot dot-blue"></span>Adobe Creative Suite</div>
+                <div class="tool-badge"><span class="tool-dot dot-purple"></span>Rhino 3D + Grasshopper</div>
+                <div class="tool-badge"><span class="tool-dot dot-green"></span>AutoCAD</div>
+                <div class="tool-badge"><span class="tool-dot dot-orange"></span>SketchUp</div>
+                <div class="tool-badge"><span class="tool-dot dot-blue"></span>Google UX Toolkit</div>
+                <div class="tool-badge"><span class="tool-dot dot-purple"></span>Miro</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+    <div class="section-inner">
+        <span class="section-label">About</span>
+        <h2 class="section-title">Anastasiia</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <p>
+                    I'm an architect transitioning to UX design — not because I'm leaving architecture behind, but because I realized the skills I've spent years building are exactly what digital products need.
+                </p>
+                <p>
+                    Architecture taught me to think in systems, design for real human behavior, and defend every decision with research and rationale. Every floor plan is an information architecture. Every building entrance is an onboarding flow. Every corridor is a user journey.
+                </p>
+                <p>
+                    I'm currently completing the Google UX Design Professional Certificate to formalize the digital side of what I already do — research, wireframe, prototype, test, iterate.
+                </p>
+            </div>
+            <ul class="about-details">
+                <li>
+                    <span class="detail-label">Background</span>
+                    Architecture (M.Arch)
+                </li>
+                <li>
+                    <span class="detail-label">Current Focus</span>
+                    UX Design · Google Certificate
+                </li>
+                <li>
+                    <span class="detail-label">Languages</span>
+                    <!-- Update with your languages -->
+                    English, Ukrainian, Italian
+                </li>
+                <li>
+                    <span class="detail-label">Location</span>
+                    <!-- Update with your location -->
+                    Available remotely
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact" class="contact-section">
+    <div class="section-inner contact-inner">
+        <span class="section-label">Get in touch</span>
+        <h2 class="section-title">Let's work together</h2>
+        <p class="section-desc">
+            Open to junior UX roles, internships, and freelance projects — especially where spatial thinking is an advantage.
+        </p>
+        <div class="contact-links">
+            <a href="mailto:your@email.com" class="contact-link">✉️ Email</a>
+            <a href="[linkedin.com](https://linkedin.com/in/yourprofile)" class="contact-link">💼 LinkedIn</a>
+            <a href="[behance.net](https://behance.net/yourprofile)" class="contact-link">🎨 Behance</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Anastasiia — Designed with architectural precision</p>
+</footer>
+
+<!-- Smooth scroll -->
+<script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
